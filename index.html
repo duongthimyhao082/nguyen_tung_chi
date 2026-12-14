@@ -6,18 +6,18 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>Portfolio cá nhân của Nguyễn Tùng Chi</title>
     <script>
-        if (!window.location.search.includes('v=15')) {
+        if (!window.location.search.includes('v=37')) {
             const sep = window.location.search ? '&' : '?';
-            window.location.replace(window.location.pathname + window.location.search + sep + 'v=15' + window.location.hash);
+            window.location.replace(window.location.pathname + window.location.search + sep + 'v=37' + window.location.hash);
         }
     </script>
     <style>
         :root {
             --primary: #0d9488;
             --primary-dark: #0f766e;
-            --accent: #f59e0b;
-            --accent-dark: #d97706;
-            --dark-bar: #0f172a;
+            --accent: #7c3aed;
+            --accent-dark: #6d28d9;
+            --dark-bar: #18181b;
             --bg: #ffffff;
             --soft-bg: #f8fafc;
             --text: #1e293b;
@@ -52,7 +52,8 @@
         nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px 16px;
+            align-items: center;
+            gap: 8px 14px;
         }
         nav a {
             color: #f8fafc;
@@ -66,30 +67,47 @@
             color: #2dd4bf;
             background: rgba(255, 255, 255, 0.08);
         }
+        .sound-btn {
+            background: rgba(124, 58, 237, 0.22);
+            color: #c4b5fd;
+            border: 1px solid #8b5cf6;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .sound-btn.active {
+            background: var(--accent);
+            color: #ffffff;
+        }
 
         .hero {
-            background: linear-gradient(135deg, #042f2e 0%, #0f766e 50%, #0d9488 100%);
+            background: linear-gradient(135deg, #042f2e 0%, #0f766e 52%, #0d9488 100%);
             color: #ffffff;
             text-align: center;
             padding: 52px 20px 54px;
         }
         .avatar-circle {
-            width: 128px;
-            height: 128px;
+            width: 132px;
+            height: 132px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #f59e0b 0%, #2dd4bf 55%, #0d9488 100%);
-            color: #ffffff;
+            background: #fef3c7;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
             margin: 0 auto 18px;
             border: 4px solid #ffffff;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-            font-weight: 800;
+            overflow: hidden;
+            cursor: pointer;
         }
-        .avatar-circle .av-icon { font-size: 1.7rem; line-height: 1.1; }
-        .avatar-circle .av-text { font-size: 1.15rem; letter-spacing: 0.5px; }
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
         .hero h1 {
             font-size: 2.15rem;
             line-height: 1.25;
@@ -97,10 +115,26 @@
             font-weight: 800;
         }
         .hero p {
-            max-width: 620px;
-            margin: 0 auto 26px;
+            max-width: 660px;
+            margin: 0 auto 22px;
             color: #ccfbf1;
             font-size: 1.03rem;
+        }
+        .highlight-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .h-tag {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
         }
         .hero-actions {
             display: flex;
@@ -111,7 +145,7 @@
         }
         .btn-main {
             background: var(--accent);
-            color: #111827;
+            color: #ffffff;
             border: none;
             padding: 13px 26px;
             border-radius: 6px;
@@ -123,7 +157,7 @@
             min-width: 230px;
             text-align: center;
         }
-        .btn-main:hover { background: var(--accent-dark); color: #ffffff; }
+        .btn-main:hover { background: var(--accent-dark); }
         .btn-outline {
             background: transparent;
             color: #ffffff;
@@ -162,9 +196,9 @@
             color: #ffffff;
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
         }
-        .banner-about { background: linear-gradient(135deg, #0f172a 0%, #0f766e 52%, #0d9488 100%); }
-        .banner-skills { background: linear-gradient(135deg, #042f2e 0%, #0d9488 55%, #f59e0b 100%); }
-        .banner-projects { background: linear-gradient(135deg, #134e4a 0%, #0f766e 50%, #2dd4bf 100%); }
+        .banner-about { background: linear-gradient(135deg, #18181b 0%, #0f766e 52%, #0d9488 100%); }
+        .banner-skills { background: linear-gradient(135deg, #042f2e 0%, #0d9488 55%, #7c3aed 100%); }
+        .banner-projects { background: linear-gradient(135deg, #072827 0%, #0f766e 50%, #2dd4bf 100%); }
         .banner-pill {
             display: inline-block;
             background: rgba(255, 255, 255, 0.2);
@@ -186,7 +220,7 @@
             color: #ccfbf1;
         }
 
-        .intro-box { text-align: center; max-width: 680px; margin: 0 auto; }
+        .intro-box { text-align: center; max-width: 720px; margin: 0 auto; }
         .intro-box h2 {
             color: var(--primary);
             font-size: 1.95rem;
@@ -194,18 +228,48 @@
             font-weight: 800;
         }
         .intro-box p { color: var(--muted); margin-bottom: 16px; font-size: 1rem; }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin: 20px 0 14px;
+            text-align: left;
+        }
+        .info-item {
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .info-item.dream-card {
+            background: #f5f3ff;
+            border-color: #ddd6fe;
+        }
+        .info-item strong {
+            display: block;
+            color: var(--primary-dark);
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+        }
+        .info-item.dream-card strong {
+            color: #5b21b6;
+        }
+        .info-item span {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
         .btn-resume {
             display: inline-block;
-            margin-top: 8px;
+            margin-top: 10px;
             background: var(--accent);
-            color: #111827;
+            color: #ffffff;
             padding: 13px 24px;
             border-radius: 6px;
             font-weight: 800;
             text-decoration: none;
             font-size: 0.95rem;
         }
-        .btn-resume:hover { background: var(--accent-dark); color: #ffffff; }
+        .btn-resume:hover { background: var(--accent-dark); }
 
         .skills-wrap {
             background: var(--soft-bg);
@@ -249,7 +313,7 @@
         }
         .progress-fill {
             height: 100%;
-            background: linear-gradient(90deg, #0d9488, #f59e0b);
+            background: linear-gradient(90deg, #0d9488, #7c3aed);
             border-radius: 999px;
         }
 
@@ -267,7 +331,7 @@
             color: #0f172a;
             margin-bottom: 14px;
         }
-        .career-box p { color: var(--muted); font-size: 0.98rem; max-width: 640px; margin: 0 auto; }
+        .career-box p { color: var(--muted); font-size: 0.98rem; max-width: 680px; margin: 0 auto; }
 
         .projects-grid {
             display: grid;
@@ -290,11 +354,11 @@
             color: #ffffff;
         }
         .pt-1 { background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #2dd4bf 100%); }
-        .pt-2 { background: linear-gradient(135deg, #0f172a 0%, #0d9488 100%); }
-        .pt-3 { background: linear-gradient(135deg, #0f766e 0%, #f59e0b 100%); }
-        .pt-4 { background: linear-gradient(135deg, #115e59 0%, #0284c7 100%); }
+        .pt-2 { background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%); }
+        .pt-3 { background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%); }
+        .pt-4 { background: linear-gradient(135deg, #18181b 0%, #0d9488 100%); }
         .pt-5 { background: linear-gradient(135deg, #042f2e 0%, #14b8a6 100%); }
-        .pt-6 { background: linear-gradient(135deg, #0f766e 0%, #6366f1 100%); }
+        .pt-6 { background: linear-gradient(135deg, #0f766e 0%, #8b5cf6 100%); }
         .pt-badge {
             align-self: flex-start;
             background: rgba(255, 255, 255, 0.22);
@@ -318,7 +382,7 @@
         .btn-live {
             display: inline-block;
             background: var(--accent);
-            color: #111827;
+            color: #ffffff;
             text-decoration: none;
             padding: 10px 16px;
             border-radius: 6px;
@@ -326,7 +390,7 @@
             font-size: 0.85rem;
             letter-spacing: 0.3px;
         }
-        .btn-live:hover { background: var(--accent-dark); color: #ffffff; }
+        .btn-live:hover { background: var(--accent-dark); }
 
         footer {
             background: var(--dark-bar);
@@ -344,57 +408,92 @@
     <header>
         <div class="brand">Tùng<br>Chi</div>
         <nav>
-            <a href="#about">Về bản thân</a>
-            <a href="#skills">Tóm tắt</a>
-            <a href="#projects">Dự án</a>
-            <a href="#contact">Liên hệ</a>
+            <a href="#about" onclick="playClickSound()">Về bản thân</a>
+            <a href="#skills" onclick="playClickSound()">Tóm tắt</a>
+            <a href="#projects" onclick="playClickSound()">Dự án</a>
+            <a href="#contact" onclick="playClickSound()">Liên hệ</a>
+            <button type="button" class="sound-btn" id="soundToggle" onclick="toggleMusic()">♪ Nhạc: Tắt</button>
         </nav>
     </header>
 
     <div class="hero">
-        <div class="avatar-circle" aria-label="Ảnh đại diện Nguyễn Tùng Chi">
-            <span class="av-icon">🌿</span>
-            <span class="av-text">TC</span>
+        <div class="avatar-circle" aria-label="Ảnh đại diện Nguyễn Tùng Chi" onclick="playChimeSound()">
+            <img
+                src="avatar-tung-chi.png"
+                alt="Ảnh đại diện chú mèo cam mắt to của Nguyễn Tùng Chi"
+                onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22132%22 height=%22132%22 viewBox=%220 0 132 132%22><rect width=%22132%22 height=%22132%22 fill=%22%23fef3c7%22/><polygon points=%2228,48 44,18 58,42%22 fill=%22%23f59e0b%22/><polygon points=%22104,48 88,18 74,42%22 fill=%22%23f59e0b%22/><ellipse cx=%2266%22 cy=%2270%22 rx=%2242%22 ry=%2236%22 fill=%22%23fbbf24%22/><circle cx=%2250%22 cy=%2266%22 r=%2211%22 fill=%22%231e293b%22/><circle cx=%2282%22 cy=%2266%22 r=%2211%22 fill=%22%231e293b%22/><circle cx=%2247%22 cy=%2262%22 r=%223.5%22 fill=%22%23ffffff%22/><circle cx=%2279%22 cy=%2262%22 r=%223.5%22 fill=%22%23ffffff%22/><polygon points=%2266,72 61,78 71,78%22 fill=%22%23f43f5e%22/></svg>')"
+            >
         </div>
         <h1>Xin chào, tôi là Nguyễn Tùng Chi</h1>
-        <p>Một học sinh lớp 12C1 yêu thích môn Tin học, đam mê xây dựng sản phẩm học tập trực quan, lập trình web cơ bản và phát triển năng lực cá nhân.</p>
+        <p>Học sinh lớp 12C1 | Mang trong mình ước mơ làm dược sĩ, sở thích nấu ăn và yêu thích môn Hóa.</p>
+        <div class="highlight-tags">
+            <span class="h-tag">💊 Ước mơ: Dược sĩ</span>
+            <span class="h-tag">🧪 Môn yêu thích: Môn Hóa</span>
+            <span class="h-tag">🍳 Sở thích: Nấu ăn</span>
+        </div>
         <div class="hero-actions">
-            <a class="btn-main" href="#projects">XEM DỰ ÁN CỦA TÔI</a>
-            <a class="btn-outline" href="#contact">LIÊN HỆ NGAY</a>
+            <a class="btn-main" href="#projects" onclick="playChimeSound()">XEM DỰ ÁN CỦA TÔI</a>
+            <a class="btn-outline" href="#contact" onclick="playClickSound()">LIÊN HỆ NGAY</a>
         </div>
         <div class="social-row">
             <span>🎓 12C1</span>
-            <span>💻 GitHub Pages</span>
-            <span>✨ Portfolio</span>
+            <span>💊 Nghề Dược sĩ</span>
+            <span>🧪 Môn Hóa • 🍳 Nấu ăn</span>
         </div>
     </div>
 
     <section id="about">
         <div class="section-banner banner-about">
             <span class="banner-pill">BANNER GIỚI THIỆU</span>
-            <h3>Học tập • Sáng tạo • Định hướng tương lai</h3>
-            <p>Hồ sơ cá nhân phục vụ xét tuyển Đại học, xin học bổng và cơ hội thực tập</p>
+            <h3>Ước mơ dược sĩ • Môn Hóa • Sở thích nấu ăn</h3>
+            <p>Hồ sơ cá nhân tổng hợp định hướng ngành Dược, tư duy môn Hóa và sự tỉ mỉ từ nấu ăn của lớp 12C1</p>
         </div>
         <div class="intro-box">
             <h2>Xin chào! Tôi là Tùng Chi</h2>
-            <p>Tôi là học sinh lớp 12C1 với niềm yêu thích môn Tin học, công nghệ thông tin và các dự án thực hành trên lớp. Mục tiêu của tôi là áp dụng kiến thức đã học để tạo ra các trang web, infographic và tài liệu học tập rõ ràng, dễ hiểu.</p>
-            <p>Kỹ năng cốt lõi của tôi bao gồm: HTML5, CSS3, JavaScript cơ bản, thiết kế poster/infographic và hệ thống hóa kiến thức ôn tập. Tôi luôn chủ động rèn luyện để hoàn thiện hồ sơ xét tuyển và học bổng.</p>
-            <a class="btn-resume" href="#skills">TẢI TÓM TẮT (RESUME) ↓</a>
+            <p>Tôi là học sinh lớp 12C1 với ước mơ làm dược sĩ, môn học yêu thích là môn Hóa và sở thích nấu ăn cho gia đình, bạn bè.</p>
+
+            <div class="info-cards">
+                <div class="info-item dream-card">
+                    <strong>💊 Ước mơ làm dược sĩ</strong>
+                    <span>Hướng tới sự chuẩn xác, cẩn trọng và tinh thần trách nhiệm cao trong lĩnh vực dược phẩm.</span>
+                </div>
+                <div class="info-item">
+                    <strong>🧪 Môn học yêu thích: Môn Hóa</strong>
+                    <span>Yêu thích tìm hiểu phản ứng, chất hóa học, vật liệu và rèn luyện tính toán cẩn thận.</span>
+                </div>
+                <div class="info-item">
+                    <strong>🍳 Sở thích: Nấu ăn</strong>
+                    <span>Thích căn chỉnh nguyên liệu, chế biến món ăn gọn gàng và mang lại niềm vui qua từng bữa cơm.</span>
+                </div>
+            </div>
+
+            <p>Sự gắn kết giữa môn Hóa, sở thích nấu ăn và ước mơ làm dược sĩ giúp tôi rèn tính tỉ mỉ và nỗ lực học tập tốt năm lớp 12.</p>
+            <a class="btn-resume" href="#skills" onclick="playChimeSound()">TẢI TÓM TẮT (RESUME) ↓</a>
         </div>
     </section>
 
     <section id="skills" class="skills-wrap">
         <div class="section-banner banner-skills">
             <span class="banner-pill">BANNER KỸ NĂNG</span>
-            <h3>Năng lực chuyên môn &amp; kỹ năng mềm</h3>
-            <p>Xây dựng nền tảng vững chắc cho kỳ thi tốt nghiệp và xét tuyển Đại học</p>
+            <h3>Định hướng Dược sĩ • Tư duy môn Hóa • Sự tỉ mỉ &amp; Nấu ăn</h3>
+            <p>Rèn luyện toàn diện để hướng tới nghề dược sĩ và hoàn thành tốt lớp 12</p>
         </div>
 
         <h2 class="section-heading">Kỹ năng chuyên môn</h2>
 
         <div class="skill-item">
             <div class="skill-top">
-                <span>HTML &amp; CSS</span>
+                <span>Môn Hóa &amp; Tư duy tính toán chất - phản ứng</span>
+                <span class="skill-percent">92%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 92%;"></div>
+            </div>
+        </div>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>Định hướng Nghề Dược sĩ &amp; Sự cẩn trọng</span>
                 <span class="skill-percent">90%</span>
             </div>
             <div class="progress-track">
@@ -404,17 +503,7 @@
 
         <div class="skill-item">
             <div class="skill-top">
-                <span>JavaScript (Cơ bản)</span>
-                <span class="skill-percent">80%</span>
-            </div>
-            <div class="progress-track">
-                <div class="progress-fill" style="width: 80%;"></div>
-            </div>
-        </div>
-
-        <div class="skill-item">
-            <div class="skill-top">
-                <span>Làm việc nhóm &amp; Thiết kế trực quan</span>
+                <span>Sở thích Nấu ăn, sự tỉ mỉ &amp; làm việc nhóm</span>
                 <span class="skill-percent">88%</span>
             </div>
             <div class="progress-track">
@@ -423,16 +512,16 @@
         </div>
 
         <div class="career-box">
-            <h3>◎ MỤC TIÊU NGHỀ NGHIỆP</h3>
-            <p>Mục tiêu ngắn hạn là hoàn thành tốt năm học lớp 12, trúng tuyển ngành học phù hợp và nâng cao kỹ năng thiết kế giao diện web. Dài hạn, mong muốn trở thành một chuyên viên phát triển ứng dụng web và sản phẩm số toàn diện.</p>
+            <h3>MỤC TIÊU NGHỀ NGHIỆP — ƯỚC MƠ LÀM DƯỢC SĨ</h3>
+            <p>Mục tiêu ngắn hạn là hoàn thành tốt năm học lớp 12, phát huy môn học yêu thích là môn Hóa, giữ sự tỉ mỉ từ sở thích nấu ăn để xét tuyển vào ngành Dược. Dài hạn, mong muốn trở thành một dược sĩ tận tâm, chuẩn xác và góp phần chăm sóc sức khỏe cộng đồng.</p>
         </div>
     </section>
 
     <section id="projects">
         <div class="section-banner banner-projects">
             <span class="banner-pill">BANNER DỰ ÁN</span>
-            <h3>Sản phẩm thực hành nổi bật</h3>
-            <p>Tổng hợp các dự án web, mô hình vật lý, infographic, poster và tài liệu học tập</p>
+            <h3>Hoạt động rèn luyện &amp; Sản phẩm tiêu biểu</h3>
+            <p>Gắn kết ước mơ dược sĩ, môn Hóa, sở thích nấu ăn và học tập lớp 12C1</p>
         </div>
 
         <h2 class="section-heading">CÁC DỰ ÁN ĐÃ THỰC HIỆN</h2>
@@ -441,84 +530,84 @@
             <div class="project-card">
                 <div class="project-thumb pt-1">
                     <span class="pt-badge">Dự án 01</span>
-                    <div class="pt-icons">💻 🌐</div>
-                    <div class="pt-label">Website Portfolio Cá nhân</div>
+                    <div class="pt-icons">💊 🧪</div>
+                    <div class="pt-label">Hành trình Ước mơ Dược sĩ</div>
                 </div>
                 <div class="project-body">
-                    <h4>Website Portfolio Cá Nhân</h4>
-                    <div class="tech-line">HTML5 | CSS3 | JavaScript | GitHub Pages</div>
-                    <p>Xây dựng trang giới thiệu bản thân đáp ứng nhiều kích thước màn hình và xuất bản trực tuyến qua GitHub Pages.</p>
-                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                    <h4>Hành trình Theo đuổi Ước mơ Dược sĩ</h4>
+                    <div class="tech-line">Ước mơ dược sĩ | Cẩn trọng &amp; Chính xác</div>
+                    <p>Rèn luyện tính tỉ mỉ, tinh thần trách nhiệm và kiến thức nền tảng để hướng tới nghề dược sĩ trong tương lai.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <div class="project-thumb pt-2">
                     <span class="pt-badge">Dự án 02</span>
-                    <div class="pt-icons">🖥️ 📐</div>
-                    <div class="pt-label">Thực hành Tin học 12</div>
+                    <div class="pt-icons">⚗️ 🔬</div>
+                    <div class="pt-label">Khám phá &amp; Ôn tập Môn Hóa</div>
                 </div>
                 <div class="project-body">
-                    <h4>Dự án Thực hành Tin học 12</h4>
-                    <div class="tech-line">Bố cục Web | Điều hướng | Responsive</div>
-                    <p>Thiết kế cấu trúc trang web, thanh điều hướng và bố cục hiển thị khoa học phục vụ bài thực hành Tin học lớp 12.</p>
-                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                    <h4>Khám phá &amp; Tổng hợp Môn Hóa 12</h4>
+                    <div class="tech-line">Môn học yêu thích | Môn Hóa</div>
+                    <p>Hệ thống hóa kiến thức môn Hóa, luyện giải bài tập và tìm hiểu ứng dụng của các chất trong đời sống.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <div class="project-thumb pt-3">
                     <span class="pt-badge">Dự án 03</span>
-                    <div class="pt-icons">🚀 ⚙️</div>
-                    <div class="pt-label">Mô hình Động lượng nước</div>
+                    <div class="pt-icons">🍳 🥗</div>
+                    <div class="pt-label">Sở thích Nấu ăn &amp; Thực đơn</div>
                 </div>
                 <div class="project-body">
-                    <h4>Mô hình Xe chạy bằng Động lượng nước</h4>
-                    <div class="tech-line">Vật lý 12 | Chế tạo mô hình</div>
-                    <p>Chế tạo khung xe từ que đè lưỡi kết hợp chai nhựa 1,5 lít, vận dụng nguyên lý bảo toàn động lượng trong Vật lý.</p>
-                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                    <h4>Sở thích Nấu ăn &amp; Bữa ăn Gia đình</h4>
+                    <div class="tech-line">Sở thích nấu ăn | Định lượng &amp; Sáng tạo</div>
+                    <p>Thực hành nấu ăn, căn chỉnh khẩu phần hợp lý và chuẩn bị những món ngon cho gia đình, bạn bè.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <div class="project-thumb pt-4">
                     <span class="pt-badge">Dự án 04</span>
-                    <div class="pt-icons">🗺️ 📊</div>
-                    <div class="pt-label">Infographic Chủ quyền Biển Đông</div>
+                    <div class="pt-icons">💻 🌐</div>
+                    <div class="pt-label">Website Portfolio Cá nhân</div>
                 </div>
                 <div class="project-body">
-                    <h4>Infographic Chủ quyền Biển Đông</h4>
-                    <div class="tech-line">Sơ đồ tư duy | Lịch sử &amp; Địa lý</div>
-                    <p>Thiết kế sơ đồ trực quan tổng hợp các mốc lịch sử và cơ sở pháp lý bảo vệ chủ quyền Hoàng Sa, Trường Sa.</p>
-                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                    <h4>Website Portfolio Cá Nhân</h4>
+                    <div class="tech-line">HTML5 | CSS3 | JavaScript | Web Audio</div>
+                    <p>Xây dựng trang hồ sơ cá nhân tích hợp âm thanh tương tác và xuất bản trực tuyến trên GitHub Pages.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <div class="project-thumb pt-5">
                     <span class="pt-badge">Dự án 05</span>
-                    <div class="pt-icons">🎨 📌</div>
-                    <div class="pt-label">Poster Đổi mới &amp; Hội nhập</div>
+                    <div class="pt-icons">📘 ✍️</div>
+                    <div class="pt-label">Sổ tay &amp; Đề cương 12</div>
                 </div>
                 <div class="project-body">
-                    <h4>Poster Đổi mới &amp; Hội nhập (1996–2006)</h4>
-                    <div class="tech-line">Lịch sử 12 | Thiết kế Poster</div>
-                    <p>Hệ thống hóa mục tiêu công nghiệp hóa, hiện đại hóa và các chủ trương phát triển kinh tế - xã hội giai đoạn 1996–2006.</p>
-                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                    <h4>Sổ tay Tổng hợp &amp; Đề cương Ôn tập</h4>
+                    <div class="tech-line">Tài liệu học tập | Ôn luyện 12</div>
+                    <p>Biên soạn tài liệu tóm tắt kiến thức cốt lõi, ghi chú quan trọng và bài tập luyện tập lớp 12.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
                 </div>
             </div>
 
             <div class="project-card">
                 <div class="project-thumb pt-6">
                     <span class="pt-badge">Dự án 06</span>
-                    <div class="pt-icons">📊 💡</div>
-                    <div class="pt-label">Slide Thuyết trình Khoa học</div>
+                    <div class="pt-icons">🍳 🤝</div>
+                    <div class="pt-label">Hoạt động &amp; Dự án Nhóm 12C1</div>
                 </div>
                 <div class="project-body">
-                    <h4>Slide Thuyết trình Khoa học Tự nhiên</h4>
-                    <div class="tech-line">PowerPoint | Vật lý &amp; Hóa học 12</div>
-                    <p>Biên soạn bài trình chiếu minh họa chuyên đề Dòng điện xoay chiều và Vật liệu Polime phục vụ học tập nhóm trên lớp.</p>
-                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                    <h4>Dự án Học tập &amp; Hoạt động Nhóm</h4>
+                    <div class="tech-line">Làm việc nhóm | Lớp 12C1</div>
+                    <p>Phối hợp cùng tập thể lớp 12C1 xây dựng nội dung, thuyết trình và hoàn thành các bài tập dự án đúng hạn.</p>
+                    <a class="btn-live" href="#contact" onclick="playChimeSound()">XEM CHI TIẾT ↗</a>
                 </div>
             </div>
         </div>
@@ -526,8 +615,81 @@
 
     <footer id="contact">
         <p><strong>Nguyễn Tùng Chi</strong> • Lớp 12C1 (2026 - 2027)</p>
-        <p class="sub">Email: nguyentungchi12c1@gmail.com | Hồ sơ năng lực cá nhân</p>
+        <p class="sub">Email: nguyentungchi12c1@gmail.com | Ước mơ: Dược sĩ • Sở thích: Nấu ăn • Môn yêu thích: Môn Hóa</p>
     </footer>
 
+    <script>
+        let audioCtx = null;
+        let musicTimer = null;
+        let isMusicOn = false;
+        let noteStep = 0;
+        let welcomed = false;
+
+        function getAudioContext() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, volume, type, delay) {
+            setTimeout(() => {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(volume || 0.045, ctx.currentTime + 0.025);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration + 0.02);
+            }, delay || 0);
+        }
+
+        function playClickSound() {
+            playTone(660, 0.11, 0.05, 'triangle', 0);
+            playTone(880, 0.12, 0.04, 'triangle', 65);
+        }
+
+        function playChimeSound() {
+            playTone(587.33, 0.14, 0.05, 'sine', 0);
+            playTone(783.99, 0.15, 0.045, 'sine', 80);
+            playTone(1046.5, 0.22, 0.04, 'triangle', 160);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('soundToggle');
+            const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880.0, 783.99];
+            isMusicOn = !isMusicOn;
+
+            if (isMusicOn) {
+                playChimeSound();
+                btn.textContent = '♪ Nhạc: Bật';
+                btn.classList.add('active');
+                musicTimer = setInterval(() => {
+                    playTone(notes[noteStep % notes.length], 0.42, 0.032, 'sine', 0);
+                    noteStep++;
+                }, 520);
+            } else {
+                clearInterval(musicTimer);
+                musicTimer = null;
+                btn.textContent = '♪ Nhạc: Tắt';
+                btn.classList.remove('active');
+            }
+        }
+
+        document.addEventListener('pointerdown', () => {
+            if (!welcomed) {
+                welcomed = true;
+                playTone(523.25, 0.12, 0.03, 'sine', 0);
+                playTone(659.25, 0.16, 0.03, 'sine', 85);
+            }
+        }, { once: true });
+    </script>
 </body>
 </html>
