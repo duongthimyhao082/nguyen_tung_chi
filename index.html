@@ -6,9 +6,9 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>Portfolio cá nhân của Nguyễn Tùng Chi</title>
     <script>
-        if (!window.location.search.includes('v=37')) {
+        if (!window.location.search.includes('v=40')) {
             const sep = window.location.search ? '&' : '?';
-            window.location.replace(window.location.pathname + window.location.search + sep + 'v=37' + window.location.hash);
+            window.location.replace(window.location.pathname + window.location.search + sep + 'v=40' + window.location.hash);
         }
     </script>
     <style>
@@ -102,10 +102,9 @@
             overflow: hidden;
             cursor: pointer;
         }
-        .avatar-circle img {
+        .avatar-circle svg {
             width: 100%;
             height: 100%;
-            object-fit: cover;
             display: block;
         }
         .hero h1 {
@@ -417,12 +416,32 @@
     </header>
 
     <div class="hero">
-        <div class="avatar-circle" aria-label="Ảnh đại diện Nguyễn Tùng Chi" onclick="playChimeSound()">
-            <img
-                src="avatar-tung-chi.png"
-                alt="Ảnh đại diện chú mèo cam mắt to của Nguyễn Tùng Chi"
-                onerror="this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22132%22 height=%22132%22 viewBox=%220 0 132 132%22><rect width=%22132%22 height=%22132%22 fill=%22%23fef3c7%22/><polygon points=%2228,48 44,18 58,42%22 fill=%22%23f59e0b%22/><polygon points=%22104,48 88,18 74,42%22 fill=%22%23f59e0b%22/><ellipse cx=%2266%22 cy=%2270%22 rx=%2242%22 ry=%2236%22 fill=%22%23fbbf24%22/><circle cx=%2250%22 cy=%2266%22 r=%2211%22 fill=%22%231e293b%22/><circle cx=%2282%22 cy=%2266%22 r=%2211%22 fill=%22%231e293b%22/><circle cx=%2247%22 cy=%2262%22 r=%223.5%22 fill=%22%23ffffff%22/><circle cx=%2279%22 cy=%2262%22 r=%223.5%22 fill=%22%23ffffff%22/><polygon points=%2266,72 61,78 71,78%22 fill=%22%23f43f5e%22/></svg>')"
-            >
+        <div class="avatar-circle" aria-label="Ảnh đại diện chú mèo của Nguyễn Tùng Chi" onclick="playChimeSound()">
+            <svg viewBox="0 0 132 132" role="img" aria-label="Ảnh đại diện chú mèo mắt to">
+                <rect width="132" height="132" fill="#e7dcd8"/>
+                <path d="M24 132 C26 105, 42 94, 58 94 L76 94 C92 94, 106 106, 108 132 Z" fill="#f7be8b"/>
+                <polygon points="27,54 36,16 58,42" fill="#f2a663"/>
+                <polygon points="105,54 96,16 74,42" fill="#f2a663"/>
+                <polygon points="31,50 38,24 53,43" fill="#fbcfe8"/>
+                <polygon points="101,50 94,24 79,43" fill="#fbcfe8"/>
+                <ellipse cx="66" cy="70" rx="44" ry="37" fill="#f7b97e"/>
+                <path d="M52 34 L50 47 M66 33 L66 49 M80 34 L82 47" stroke="#d97724" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="48" cy="68" r="13.5" fill="#78350f"/>
+                <circle cx="84" cy="68" r="13.5" fill="#78350f"/>
+                <circle cx="48" cy="68" r="11.5" fill="#18181b"/>
+                <circle cx="84" cy="68" r="11.5" fill="#18181b"/>
+                <circle cx="44" cy="63" r="4.2" fill="#ffffff"/>
+                <circle cx="80" cy="63" r="4.2" fill="#ffffff"/>
+                <circle cx="52" cy="72" r="1.8" fill="#ffffff"/>
+                <circle cx="88" cy="72" r="1.8" fill="#ffffff"/>
+                <ellipse cx="66" cy="84" rx="22" ry="13" fill="#fef3c7"/>
+                <polygon points="66,74 61,80 71,80" fill="#ef6c57"/>
+                <path d="M58 84 Q62 88 66 84 Q70 88 74 84" stroke="#78350f" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <line x1="20" y1="74" x2="42" y2="77" stroke="#fff7ed" stroke-width="2" stroke-linecap="round"/>
+                <line x1="18" y1="82" x2="42" y2="82" stroke="#fff7ed" stroke-width="2" stroke-linecap="round"/>
+                <line x1="90" y1="77" x2="112" y2="74" stroke="#fff7ed" stroke-width="2" stroke-linecap="round"/>
+                <line x1="90" y1="82" x2="114" y2="82" stroke="#fff7ed" stroke-width="2" stroke-linecap="round"/>
+            </svg>
         </div>
         <h1>Xin chào, tôi là Nguyễn Tùng Chi</h1>
         <p>Học sinh lớp 12C1 | Mang trong mình ước mơ làm dược sĩ, sở thích nấu ăn và yêu thích môn Hóa.</p>
